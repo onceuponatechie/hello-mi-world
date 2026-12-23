@@ -81,7 +81,7 @@ function ProjectCard({
           <Link href={`/builds/${slug}`} className="project-image" aria-label={`Read ${name}`}>
             <Reveal dir="right" className="project-image-reveal"><img
               src={image}
-              alt={`${name} concept cover`}
+              alt={`${name} project cover`}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover saturate-[1.08] contrast-[1.04] transition-transform duration-700 group-hover:scale-[1.04] group-active:scale-[1.04]"
               style={{ transitionTimingFunction: "cubic-bezier(0.22,1,0.36,1)" }}
@@ -93,7 +93,7 @@ function ProjectCard({
           <Reveal dir="left" className="project-copy">
             <h3>{name}</h3>
             <p className="project-description">{summary}</p>
-            <p className="project-meta">Concept study · {format.replace(/ concept$/, "")}</p>
+            <p className="project-meta">{slug === "klaria" ? format : `Concept study · ${format.replace(/ concept$/, "")}`}</p>
             <div className="project-links">
               <Link href={`/builds/${slug}`} className="hero-primary">
                 See the build

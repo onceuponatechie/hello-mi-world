@@ -5,6 +5,7 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./portfolio.css";
 import "./builds.css";
+import "./klaria-case-study.css";
 import "./tools.css";
 import "./research-contact.css";
 import "./stories.css";

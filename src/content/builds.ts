@@ -19,9 +19,19 @@ export type Build = {
   stages: BuildStage[];
 };
 
-// Self-initiated concept briefs. No client work, field research, launch or
-// performance results are claimed. Replace with documented work as it develops.
+// Self-initiated builds. The Klaria case study documents completed research, modelling
+// and a website build; other entries remain clearly labelled concept briefs.
 export const builds: Build[] = [
+  {
+    slug: "klaria", name: "Klaria — Nigeria Market Entry",
+    summary: "An independent investigation into Nigeria’s healthcare market, a market-entry strategy, investment model and working healthcare website.",
+    question: "Should a Ghanaian outpatient healthcare business enter Nigeria, and what would make that decision worth the risk?",
+    image: "/assets/klaria/cover.webp", color: "#E1EEF3",
+    disciplines: ["Market research", "Product strategy", "Financial modelling", "Brand & website"],
+    format: "End-to-end strategy & product build",
+    output: "Independent market report, 38-slide strategy deck, financial model and healthcare website",
+    stages: [],
+  },
   {
     slug: "streamline-dashboard", name: "Streamline Dashboard",
     summary: "A revenue workspace that puts the next decision beside the numbers.",
@@ -68,22 +78,6 @@ export const builds: Build[] = [
       { id: "making", label: "Making", title: "Design the return as carefully as the first visit.", paragraphs: ["The mobile concept includes choosing a commitment, checking in and coming back after a gap. The first screen shows today's action rather than a total score.", "The specimen below represents a daily check-in. A testable version would include the missed-day flow, since the first visit alone cannot answer the brief."] },
       { id: "result", label: "Result", title: "A product direction with a clear test.", paragraphs: ["The proposed output is a mobile prototype and a reminder policy. Pocket Coach has not been published in an app store and has no rating or retention result."], points: ["Test the return flow with people who have abandoned a habit app.", "Ask how the check-in feels after a missed week.", "Measure repeated use before judging the reminder policy."] },
       { id: "learning", label: "Learning", title: "Encouragement needs permission.", paragraphs: ["A friendly prompt still becomes an interruption if it arrives at the wrong time. Reminder frequency and tone need to remain under the person's control.", "The next round should test the words as well as the screens. A product that is easy to use still needs language people want to hear."] },
-    ],
-  },
-  {
-    slug: "sage-deck", name: "Sage Deck",
-    summary: "A product story and presentation system built around the questions a reader will ask.",
-    question: "Does the story make the decision easier to understand?",
-    image: "/assets/essy-slide.jpg", color: "#F8FADF",
-    disciplines: ["Commercial thinking", "Pitch deck", "Visual identity"],
-    format: "Product narrative concept", output: "A pitch narrative, slide structure and small visual system",
-    stages: [
-      { id: "problem", label: "Problem", title: "The slides look finished. The argument is not.", paragraphs: ["This brief imagines an early product team with a presentation full of features and very little explanation of the business. A reader needs to understand whose problem is being solved and why the proposed product deserves further attention.", "Sage Deck starts with the argument. The visual system follows the order in which the reader needs information."] },
-      { id: "evidence", label: "Evidence", title: "Separate what is known from what is being proposed.", paragraphs: ["The proposed research work is a review of the product brief, market notes and the team's claims. Each claim needs a source or an explicit assumption. This concept does not use a real client's commercial data."], points: ["List the claims a reader is being asked to accept.", "Mark which claims have evidence and which need research.", "Review competitor descriptions without borrowing their claims."] },
-      { id: "decisions", label: "Decisions", title: "Let each slide answer one reader question.", paragraphs: ["The deck structure gives the problem, audience, proposed product and business model their own place. A reader should see the reason for a feature before a feature list."], points: ["Put supporting evidence beside the claim it supports.", "Show assumptions in the business model rather than hiding them in a footnote.", "Keep a shorter reading version alongside the presentation version."] },
-      { id: "making", label: "Making", title: "Write the argument, then design its rhythm.", paragraphs: ["The concept combines a narrative outline with a small slide system. A restrained palette, diagram style and repeatable layouts make room for words and evidence.", "The specimen shows a proposed opening slide and the reading sequence. Detailed charts would follow only when their sources and assumptions are available."] },
-      { id: "result", label: "Result", title: "A deck direction people can read without the presenter.", paragraphs: ["The proposed output is a pitch narrative and reusable slide structure. No funding, sales or launch result is attributed to the concept."], points: ["Give an unfamiliar reader the short deck without explaining it.", "Ask them to describe the audience, problem and proposed product.", "Revise any slide that requires an extra spoken explanation."] },
-      { id: "learning", label: "Learning", title: "A visual fix does not settle a business question.", paragraphs: ["A presentation can make an assumption easier to read without making it true. Questions about demand, pricing and distribution need their own research.", "The next version should use reader feedback to improve the argument, then return unresolved claims to the product team rather than polishing them into certainty."] },
     ],
   },
   {

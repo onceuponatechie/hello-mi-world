@@ -6,7 +6,7 @@ import { builds } from "@/content/builds";
 
 export const metadata: Metadata = {
   title: "The Builds — Essy Udeme",
-  description: "Five concept studies connecting research, product decisions and making. Read the problem, evidence, decisions, proposed output and learning behind each Build.",
+  description: "Five builds connecting research, product decisions and making, including the completed Klaria market-entry strategy.",
   alternates: { canonical: "/builds" },
 };
 
@@ -15,7 +15,7 @@ export default function BuildsPage() {
     <div className="inner-nav"><Nav /></div>
     <main>
       <header className="builds-page-intro">
-        <p className="builds-page-note">5 builds · concept studies</p>
+        <p className="builds-page-note">{builds.length} builds · Research, strategy & making</p>
         <h1>The Builds<span>Systems, in the making.</span></h1>
         <p>A closer look at the questions, decisions and work behind the things I make.</p>
         <div className="builds-method" aria-label="What each Build covers"><span>Problem</span><span>Evidence</span><span>Decisions</span><span>Making</span><span>Result</span><span>Learning</span></div>
@@ -23,7 +23,7 @@ export default function BuildsPage() {
       <div className="builds-collection">
         {builds.map((build, index) => <article key={build.slug} className={`build-index-card ${index === 0 ? "build-index-featured" : ""}`}>
           <Link href={`/builds/${build.slug}`} className="build-index-image" aria-label={`Read ${build.name}`}>
-            <img src={build.image} alt={`${build.name} concept cover`} width={1024} height={1024} loading={index === 0 ? "eager" : "lazy"} />
+            <img src={build.image} alt={`${build.name} project cover`} width={1024} height={1024} loading={index === 0 ? "eager" : "lazy"} />
             <span className="build-index-number">{String(index + 1).padStart(2, "0")}</span>
           </Link>
           <div className="build-index-copy">
@@ -33,7 +33,7 @@ export default function BuildsPage() {
           </div>
         </article>)}
       </div>
-      <p className="builds-content-note">Self-initiated concepts. The pages describe proposed systems and what needs testing.</p>
+      <p className="builds-content-note">Self-initiated work, from early concepts to completed research and working products. Each study sets out what was built and what still needs testing.</p>
     </main>
     <Footer />
   </div>;

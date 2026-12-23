@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/TouchBand";
 import { BuildArtifact } from "@/components/BuildArtifact";
+import { KlariaCaseStudy } from "@/components/KlariaCaseStudy";
 import { builds, getBuild } from "@/content/builds";
 import type { CSSProperties } from "react";
 
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const build = getBuild(slug);
   if (!build) return {};
-  return { title: `${build.name} — The Builds — Essy Udeme`, description: build.summary, alternates: { canonical: `/builds/${slug}` }, openGraph: { title: build.name, description: build.summary, images: [{ url: build.image, alt: `${build.name} concept cover` }] } };
+  return { title: `${build.name} — The Builds — Essy Udeme`, description: build.summary, alternates: { canonical: `/builds/${slug}` }, openGraph: { title: build.name, description: build.summary, images: [{ url: build.image, alt: `${build.name} project cover` }] } };
 }
 
 export default async function BuildPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -23,6 +24,7 @@ export default async function BuildPage({ params }: { params: Promise<{ slug: st
   if (!build) notFound();
   const index = builds.findIndex(item => item.slug === slug);
   const next = builds[(index + 1) % builds.length];
+  if (slug === "klaria") return <KlariaCaseStudy next={next} />;
   return <div id="top" tabIndex={-1} className="site-base build-detail-page focus:outline-none" style={{ "--build-tint": build.color } as CSSProperties}>
     <div className="inner-nav"><Nav /></div>
     <main>
