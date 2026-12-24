@@ -314,8 +314,8 @@
 .kc-challenges p { color:var(--kc-muted); font-size:14px; line-height:1.7; }
 .kc-gallery figure > a,.kc-gallery-finish figure > a { display:block; border-radius:14px; overflow:hidden; }
 .kc-gallery img,.kc-gallery-finish img { display:block; width:100%; height:auto; object-fit:contain; aspect-ratio:auto; border:1px solid #dbe3e6; border-radius:14px; }
-.kc-gallery figcaption,.kc-gallery-finish figcaption,.kc-gallery-chat figcaption { font-size:12px; line-height:1.7; }
-.kc-gallery figcaption strong,.kc-gallery-finish figcaption strong,.kc-gallery-chat figcaption strong { color:#263c43; font-weight:600; }
+.kc-gallery figcaption,.kc-gallery-finish figcaption,.kc-site-showcase figcaption { font-size:12px; line-height:1.7; }
+.kc-gallery figcaption strong,.kc-gallery-finish figcaption strong,.kc-site-showcase figcaption strong { color:#263c43; font-weight:600; }
 .kc-gallery-finish { display:grid; grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); gap:16px; align-items:start; margin:22px 0 28px; }
 .kc-gallery-finish figure { min-width:0; }
 .kc-gallery-finish a:hover img,.kc-gallery a:hover img { border-color:#67acc1; }
@@ -332,6 +332,6 @@
   .kc-gallery-finish { grid-template-columns:minmax(0,1fr); gap:21px; }
   .kc-challenges > div { grid-template-columns:29px minmax(0,1fr); gap:12px; padding:18px 0; }
   .kc-challenges h3 { font-size:19px; }
-  .kc-gallery figcaption,.kc-gallery-finish figcaption,.kc-gallery-chat figcaption { font-size:12px; }
+  .kc-gallery figcaption,.kc-gallery-finish figcaption,.kc-site-showcase figcaption { font-size:12px; }
 }
 .kc-inline-link { color:#176b84; text-decoration:underline; text-underline-offset:3px; }
