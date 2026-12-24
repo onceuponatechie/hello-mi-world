@@ -4,16 +4,18 @@ import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/TouchBand";
+import { MarketReport } from "@/components/MarketReport";
+import { healthcareResearch, healthcareReportPath } from "@/content/healthcare-research";
 import { ResearchVisual } from "@/components/ResearchVisual";
 import { getStudy, studies, internetUse, internetChange, type Study } from "@/content/research";
 
 export const dynamicParams=false;
-export function generateStaticParams(){return studies.map(({slug})=>({slug}));}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const study=getStudy(slug);return study?{title:`${study.title} — Research Vault — Essy Udeme`,description:study.summary,alternates:{canonical:`/research-vault/${slug}`}}:{};}
+export function generateStaticParams(){return [...studies.map(({slug})=>({slug})), {slug: healthcareResearch.slug}];}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;if(slug===healthcareResearch.slug)return {title:healthcareResearch.title+" | Research Vault | Essy Udeme",description:healthcareResearch.summary,alternates:{canonical:healthcareReportPath}};const study=getStudy(slug);return study?{title:`${study.title} — Research Vault — Essy Udeme`,description:study.summary,alternates:{canonical:`/research-vault/${slug}`}}:{};}
 function Opening({text,study}:{text:string;study:Study}){return <p>{text.split(/(\[[A-Z]\d+\])/).map((part,i)=>{const source=study.sources.find(s=>`[${s.id}]`===part);return source?<a key={i} href={source.url} className="research-inline-cite" target="_blank" rel="noreferrer" aria-label={`Source ${source.id}: ${source.title}`}>{part}</a>:<Fragment key={i}>{part}</Fragment>;})}</p>;}
 
 export default async function StudyPage({params}:{params:Promise<{slug:string}>}){
-  const {slug}=await params;const study=getStudy(slug);if(!study)notFound();
+  const {slug}=await params;if(slug===healthcareResearch.slug)return <MarketReport />;const study=getStudy(slug);if(!study)notFound();
   const next=studies[(studies.findIndex(item=>item.slug===slug)+1)%studies.length];
   return <div id="top" tabIndex={-1} className="site-base research-page focus:outline-none"><div className="inner-nav"><Nav /></div><main>
     <header className="research-header"><Link href="/research-vault" className="research-back">All research</Link><div className="research-meta"><span>{study.topic} / {study.subject}</span><span>Source-based study · 13 Oct 2026</span></div><h1>{study.title}</h1><p>{study.summary}</p><dl><div><dt>The question</dt><dd>{study.question}</dd></div><div><dt>Evidence</dt><dd>{study.sources.length} primary sources<br />Methods & limits included</dd></div></dl></header>
