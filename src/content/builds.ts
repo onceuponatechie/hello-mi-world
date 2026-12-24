@@ -1,3 +1,5 @@
+import { klariaDeckCover } from "./klaria-deck";
+
 export type BuildStage = {
   id: "problem" | "evidence" | "decisions" | "making" | "result" | "learning";
   label: string;
@@ -26,7 +28,7 @@ export const builds: Build[] = [
     slug: "klaria", name: "Klaria — Nigeria Market Entry",
     summary: "An independent investigation into Nigeria’s healthcare market, a market-entry strategy, investment model and working healthcare website.",
     question: "Should a Ghanaian outpatient healthcare business enter Nigeria, and what would make that decision worth the risk?",
-    image: "/assets/klaria/cover.webp", color: "#E1EEF3",
+    image: klariaDeckCover, color: "#E1EEF3",
     disciplines: ["Market research", "Product strategy", "Financial modelling", "Brand & website"],
     format: "End-to-end strategy & product build",
     output: "Independent market report, 38-slide strategy deck, financial model and healthcare website",

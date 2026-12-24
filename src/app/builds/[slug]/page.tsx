@@ -24,7 +24,7 @@ export default async function BuildPage({ params }: { params: Promise<{ slug: st
   if (!build) notFound();
   const index = builds.findIndex(item => item.slug === slug);
   const next = builds[(index + 1) % builds.length];
-  if (slug === "klaria") return <KlariaCaseStudy next={next} />;
+  if (slug === "klaria") return <KlariaCaseStudy build={build} next={next} />;
   return <div id="top" tabIndex={-1} className="site-base build-detail-page focus:outline-none" style={{ "--build-tint": build.color } as CSSProperties}>
     <div className="inner-nav"><Nav /></div>
     <main>
