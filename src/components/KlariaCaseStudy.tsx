@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowUpRight, ArrowRight, FileText, Globe2, Presentation, Table2 } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/TouchBand";
+import { KlariaDeckViewer } from "@/components/KlariaDeckViewer";
+import { klariaDeckCover, klariaDeckPath, klariaDeckPdf } from "@/content/klaria-deck";
 import { KlariaModel } from "@/components/KlariaModel";
 import { SectionContents } from "@/components/SectionContents";
 import { healthcareReportPath } from "@/content/healthcare-research";
@@ -11,7 +13,7 @@ const base = "/assets/klaria/";
 const report = healthcareReportPath;
 const model = "https://docs.google.com/spreadsheets/d/1ttv8eIVzmj3bHPpaqs6X-sFd0G4wdYXlEV_nBsfdAYU/edit?gid=1902583512#gid=1902583512";
 const website = "https://klaria-healthcare.vercel.app/";
-const deck = base + "strategy-deck.pdf";
+const deck = klariaDeckPdf;
 const chapters = [
   ["brief", "The brief"], ["research", "The market"], ["challenges", "The challenges"], ["strategy", "The entry strategy"],
   ["product", "The product"], ["economics", "The numbers"], ["recommendation", "The decision"], ["deliverables", "The work"],
@@ -27,7 +29,7 @@ function Chapter({ id, title, children }: { id: (typeof chapters)[number][0]; ti
   return <section id={id} className="kc-chapter" aria-labelledby={`${id}-title`}><p className="kc-chapter-label">{chapters.find(([key]) => key === id)?.[1]}</p><h2 id={`${id}-title`}>{title}</h2>{children}</section>;
 }
 
-export function KlariaCaseStudy({ next }: { next: Build }) {
+export function KlariaCaseStudy({ build, next }: { build: Build; next: Build }) {
   return <div className="site-base kc-page" id="top" tabIndex={-1}>
     <div className="inner-nav"><Nav /></div>
     <main>
@@ -36,11 +38,11 @@ export function KlariaCaseStudy({ next }: { next: Build }) {
         <div className="kc-hero-grid">
           <div>
             <p className="kc-kicker">Healthcare · Market entry · November 2026</p>
-            <h1>Should Klaria enter Nigeria?</h1>
+            <h1>{build.name}</h1>
             <p className="kc-standfirst">Nigeria has a huge healthcare problem. But does that make it a good market for a Ghanaian healthcare company? I followed the question from independent research to a service proposal, a working website and the numbers that changed my answer.</p>
             <div className="kc-hero-actions"><a href="#deliverables" className="kc-primary">Explore the deliverables <ArrowDown size={17} aria-hidden="true" /></a><External href={website} className="kc-plain-link">Visit Klaria</External></div>
           </div>
-          <div className="kc-hero-image"><img src={base+"cover.webp"} alt="Klaria’s healthcare website alongside the Nigeria market-entry strategy presentation cover" width={1200} height={1200} fetchPriority="high" /></div>
+          <div className="kc-hero-image"><img src={klariaDeckCover} alt="Should Klaria enter Nigeria? Market-entry and product strategy presentation cover" width={1600} height={900} fetchPriority="high" /></div>
         </div>
         <dl className="kc-project-meta">
           <div><dt>My role</dt><dd>Research, product strategy, financial modelling, design & development</dd></div>
@@ -101,10 +103,11 @@ export function KlariaCaseStudy({ next }: { next: Build }) {
               <div role="listitem"><span>Home-market comparator</span><h3>A fourth Ghana clinic</h3><p>Familiar operating environment, but substantial opening and working capital costs.</p></div>
             </div>
             <h3 className="kc-subheading">Why hypertension, why employers, why Lagos?</h3>
-            <p>Hypertension kept coming up in the research because it needs continuous care, not just a single visit. The <a href={deck+"#page=14"} target="_blank" rel="noreferrer" className="kc-inline-link">strategy deck</a> cites a pooled prevalence of 27.6% among Nigerian bank workers. Klaria already had Family Medicine and Cardiology, so this was a need it could investigate without inventing an entirely new clinical capability.</p>
+            <p>Hypertension kept coming up in the research because it needs continuous care, not just a single visit. The <Link href={klariaDeckPath+"#slide-14"} className="kc-inline-link">strategy deck</Link> cites a pooled prevalence of 27.6% among Nigerian bank workers. Klaria already had Family Medicine and Cardiology, so this was a need it could investigate without inventing an entirely new clinical capability.</p>
             <p>The potential customer was a large employer in one part of Lagos, initially a bank. The employee would receive care, the employer would pay for agreed services, and licensed local clinics would deliver it. I chose banks as the first buyers to investigate because of formal benefits and relevant workforce evidence, not because I had established that they would buy. Industrial and logistics employers were the next segment to examine.</p>
             <figure className="kc-funnel"><div className="kc-funnel-head"><h3>How a workforce narrows to an active care cohort</h3><span>Illustrative assumptions per 1,000 reachable staff</span></div><div className="kc-funnel-steps">{[["Have hypertension",250],["Diagnosed",125],["Need extra support",63],["Enrol",38],["Remain active",32]].map(([label,value])=><div key={label}><span>{label}</span><div className="kc-funnel-track"><i style={{width:`${Number(value)/250*100}%`}}/></div><strong>{value}</strong></div>)}</div><div className="kc-funnel-result"><strong>212</strong><span>Modelled active members across two employers with 3,334 reachable staff each.</span></div><figcaption>Illustrative funnel from the strategy model. The conversion and retention assumptions require testing with actual employers.</figcaption></figure>
             <p>Even with thousands of staff, the addressable group became much smaller once I allowed for eligibility, diagnosis, extra support, enrolment and retention. The model assumed 212 active members across two employers. The task now was to design a service those people could actually use.</p>
+            <KlariaDeckViewer />
           </Chapter>
 
           <Chapter id="product" title="The product was the care, not the app.">
@@ -177,7 +180,7 @@ export function KlariaCaseStudy({ next }: { next: Build }) {
             <p>I kept each deliverable separate because they answer different questions. The independent report is useful even if you have never heard of Klaria. The deck explains how I applied it to one business. The model lets you challenge my assumptions, and the site lets you experience the brand.</p>
             <div className="kc-deliverables">
               <article><div className="kc-deliverable-visual kc-report-visual"><FileText size={38} strokeWidth={1.45} aria-hidden="true"/><div><span>Independent market research</span><h3>Nigeria’s Healthcare Market</h3><p>Is there a genuinely attractive business opportunity?</p></div><div className="kc-report-lines" aria-hidden="true"><i/><i/><i/><i/></div></div><div className="kc-deliverable-copy"><span><FileText size={15} aria-hidden="true"/> Research report</span><h3>Market intelligence</h3><p>Market structure, economics, customer behaviour, opportunities, failures and source notes.</p><Link href={report} className="kc-text-link">Read report <ArrowRight size={16} aria-hidden="true" /></Link></div></article>
-              <article><div className="kc-deliverable-visual"><img src={base+"slide-cover.webp"} alt="Cover of the 38-slide Klaria strategy presentation" width={960} height={540} loading="lazy" /></div><div className="kc-deliverable-copy"><span><Presentation size={15} aria-hidden="true"/> 38 slides · PDF</span><h3>Market-entry & product strategy</h3><p>A board-ready argument, from the opportunity to the commercial model and recommendation.</p><External href={deck} className="kc-text-link">View strategy deck</External><a href={deck} download className="kc-download">Download PDF ↓</a></div></article>
+              <article><div className="kc-deliverable-visual"><img src={klariaDeckCover} alt="Cover of the 38-slide Klaria strategy presentation" width={1600} height={900} loading="lazy" /></div><div className="kc-deliverable-copy"><span><Presentation size={15} aria-hidden="true"/> 38 slides · Presentation</span><h3>Market-entry & product strategy</h3><p>A board-ready argument, from the opportunity to the commercial model and recommendation.</p><Link href={klariaDeckPath} className="kc-text-link">View strategy deck <ArrowRight size={16} aria-hidden="true" /></Link><a href={deck} download className="kc-download">Download PDF ↓</a></div></article>
               <article><div className="kc-deliverable-visual kc-sheet-visual"><div className="kc-sheet-head"><Table2 size={20} aria-hidden="true"/><span>Financial &amp; investment model</span></div><p>Start here · In use (base)</p><table aria-label="Selected model outputs"><tbody>{[["Diligence before transfers","₦28.40m"],["Active members at full enrolment","212"],["Peak operating cash need","₦71.71m"],["Money at risk","₦75.64m"],["Proposed board risk limit","₦12.43m"]].map(([label,value])=><tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table></div><div className="kc-deliverable-copy"><span><Table2 size={15} aria-hidden="true"/> 13 tabs · Google Sheets</span><h3>Financial & investment model</h3><p>Editable assumptions, Ghana and Nigeria economics, scenario analysis, break-even, checks and financing.</p><External href={model} className="kc-text-link">Explore the spreadsheet</External></div></article>
               <article><div className="kc-deliverable-visual"><img src={base+"website-home.webp"} alt="Klaria Healthcare homepage hero with its Better care, reimagined for you headline" width={1440} height={950} loading="lazy" /></div><div className="kc-deliverable-copy"><span><Globe2 size={15} aria-hidden="true"/> Working website</span><h3>Klaria Healthcare</h3><p>Responsive brand experience, services, locations, visit planning and conversational care desk.</p><External href={website} className="kc-text-link">Visit the website</External></div></article>
             </div>
