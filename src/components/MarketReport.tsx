@@ -65,6 +65,8 @@ function parseReport(body: string) {
 }
 
 const sections = parseReport(report.body);
+// The source opens with the same subtitle displayed in the page header.
+if (sections[0].blocks[0]?.kind === "paragraph" && sections[0].blocks[0].text === `<i>${healthcareResearch.summary}</i>`) sections[0].blocks.shift();
 const entries: ContentsEntry[] = sections.map(({ id, title }) => [id, title]);
 const tokenPattern = /<(b|i)>([\s\S]*?)<\/\1>|\[([^\]]+)\]\((https?:\/\/[^\s)]+(?:\([^)]*\)[^\s)]*)?)\)|\\\[(\d+)\\\]/g;
 const clean = (value: string) => value.replace(/\\([\[\]$])/g, "$1");
