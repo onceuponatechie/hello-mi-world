@@ -4,10 +4,17 @@ import { useState } from "react";
 import internetUse from "../../public/research/nigeria-internet-use.json";
 import type { Study } from "@/content/research";
 
-export function ResearchVisual({kind, compact = false}: {kind: Study["visual"]; compact?: boolean}) {
+export function ResearchVisual({kind, compact = false}: {kind: Study["visual"] | "healthcare"; compact?: boolean}) {
   const [mode, setMode] = useState<"Light" | "Dark">("Light");
   const points = internetUse.points;
   const graphPoints = points.map((point, i) => `${54+i*74},${220-point.value*1.8}`).join(" ");
+  if (kind === "healthcare") return <div className="research-visual visual-healthcare">
+    <div className="visual-label"><span>Market intelligence / Nigeria</span><span>Full report · November 2026</span></div>
+    <div className="healthcare-cover-type"><span>Nigeria’s healthcare market</span><strong>Who pays for care?</strong></div>
+    <div className="healthcare-cover-stat"><strong>58.3%</strong><p>of total health spending<br />paid out of pocket in 2024</p></div>
+    <div className="healthcare-cover-bar" role="img" aria-label="58.3% paid out of pocket; 41.7% other financing"><span/><span/></div>
+    <p className="visual-foot">Nigeria National Health Accounts · The funding question, not a measure of affordability.</p>
+  </div>;
   if (kind === "internet") return <div className={`research-visual visual-internet ${compact ? "visual-compact" : ""}`}>
     <div className="visual-label"><span>Nigeria / Internet use</span><span>2018–2024</span></div>
     <div className="visual-stat"><strong>{points.at(-1)!.value.toFixed(2)}<span>%</span></strong><p>of the population<br />in the 2024 observation</p></div>
