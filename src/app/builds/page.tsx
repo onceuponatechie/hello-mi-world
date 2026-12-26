@@ -27,8 +27,9 @@ export default function BuildsPage() {
             <span className="build-index-number">{String(index + 1).padStart(2, "0")}</span>
           </Link>
           <div className="build-index-copy">
-            <p className="build-index-format">{build.format}</p><h2><Link href={`/builds/${build.slug}`}>{build.name}</Link></h2>
-            <p>{build.summary}</p><ul className="build-tags" aria-label="What this Build combines">{build.disciplines.map(item => <li key={item}>{item}</li>)}</ul>
+            <h2><Link href={`/builds/${build.slug}`}>{build.name}</Link></h2>
+            <ul className="project-category-pills" aria-label="Build categories">{build.disciplines.map(item => <li key={item}>{item}</li>)}</ul>
+            <p>{build.summary}</p>
             <Link href={`/builds/${build.slug}`} className="hero-secondary">See the build</Link>
           </div>
         </article>)}

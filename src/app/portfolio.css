@@ -155,8 +155,11 @@ html.lenis { scroll-behavior: auto; }
 .project-image-reveal { position: relative; width: 100%; height: 100%; }
 .project-copy { order: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0; max-width: 440px; padding-block: 24px; }
 .project-copy h3 { max-width: 13ch; text-wrap: balance; font-size: clamp(28px, 3.1vw, 44px); line-height: 1.1; letter-spacing: -1.1px; }
-.project-meta { margin-top: 12px; font-size: 11px; line-height: 1.6; color: #71756E; }
-.project-description { max-width: 34ch; margin-top: 18px; font-size: 14px; line-height: 1.75; color: #71756E; }
+.project-category-pills { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0 0; padding:0; list-style:none; }
+.project-category-pills li { font-size:11px; line-height:1.4; color:#354034; padding:5px 10px; border-radius:999px; background:#f0f1ed; white-space:nowrap; }
+.build-index-copy .project-category-pills { margin-top:13px; }
+@media (prefers-reduced-motion: reduce) { .project-copy,.project-image-reveal { opacity:1!important; transform:none!important; } }
+.project-description { max-width: 40ch; margin-top: 16px; font-size: 14px; line-height: 1.75; color: #71756E; }
 .project-links { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .project-image:focus-visible, .project-links a:focus-visible, .builds-more a:focus-visible { outline: 2px solid #779a5f; outline-offset: 5px; }
 @media (width < 768px) {

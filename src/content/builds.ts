@@ -26,11 +26,11 @@ export type Build = {
 export const builds: Build[] = [
   {
     slug: "klaria", name: "Klaria — Nigeria Market Entry",
-    summary: "An independent investigation into Nigeria’s healthcare market, a market-entry strategy, investment model and working healthcare website.",
+    summary: "Nigeria needs better healthcare. But does that make it a good market? I tested whether a Ghanaian clinic network should expand.",
     question: "Should a Ghanaian outpatient healthcare business enter Nigeria, and what would make that decision worth the risk?",
     image: klariaDeckCover, color: "#E1EEF3",
-    disciplines: ["Market research", "Product strategy", "Financial modelling", "Brand & website"],
-    format: "End-to-end strategy & product build",
+    disciplines: ["Research", "Business Strategy", "Web Development"],
+    format: "Market-entry strategy",
     output: "Independent market report, 38-slide strategy deck, financial model and healthcare website",
     stages: [],
   },
@@ -39,7 +39,7 @@ export const builds: Build[] = [
     summary: "A revenue workspace that puts the next decision beside the numbers.",
     question: "Which accounts need attention today?",
     image: "/assets/essy-laptop-dash.jpg", color: "#F6E6C8",
-    disciplines: ["Product research", "Product strategy", "Dashboard"],
+    disciplines: ["Product Research", "Product Strategy", "Dashboard Design"],
     format: "Revenue operations concept", output: "A dashboard brief and proposed account-review flow",
     stages: [
       { id: "problem", label: "Problem", title: "The report ends. The work still needs doing.", paragraphs: ["This concept starts with a revenue team checking accounts across a spreadsheet, a CRM and a billing tool. A report gives them numbers, but leaves them to work out who needs a follow-up.", "The brief is to bring account status, the reason for concern and the next action into one review flow. More charts are useful only if they help someone make that decision."] },
@@ -55,7 +55,7 @@ export const builds: Build[] = [
     summary: "A research library that keeps a finding connected to the evidence behind it.",
     question: "Can we trace this decision back to its source?",
     image: "/assets/essy-insight.jpg", color: "#C8EBF0",
-    disciplines: ["Research synthesis", "Information design", "Website"],
+    disciplines: ["Research Synthesis", "Information Design", "Web Design"],
     format: "Research workspace concept", output: "A source-to-finding structure and proposed research workspace",
     stages: [
       { id: "problem", label: "Problem", title: "A finding gets shared. Its source gets lost.", paragraphs: ["A team keeps interview notes, reports and product decisions in separate files. This brief asks how a reader can check the evidence behind a finding without requesting another explanation from its author.", "The concept treats retrieval as part of research. A note needs enough context to be useful to the next person who reads it."] },
@@ -71,7 +71,7 @@ export const builds: Build[] = [
     summary: "A small habit companion that makes returning easier after a missed day.",
     question: "What helps someone come back tomorrow?",
     image: "/assets/essy-phone.jpg", color: "#EDE2F2",
-    disciplines: ["User research", "Product strategy", "Mobile prototype"],
+    disciplines: ["User Research", "Product Strategy", "Mobile Prototype"],
     format: "Habit product concept", output: "A mobile flow for choosing, recording and returning to a small commitment",
     stages: [
       { id: "problem", label: "Problem", title: "A missed day should not erase the next one.", paragraphs: ["Pocket Coach is a concept for someone trying to keep one small commitment alongside a busy working day. The brief focuses on the moment after they miss it, when a broken streak often becomes the main thing the app shows.", "The proposed product makes returning a normal part of the flow. That is a design hypothesis, not a claim about how users behave."] },
@@ -87,7 +87,7 @@ export const builds: Build[] = [
     summary: "A weekly research brief made from source notes, with a person checking what gets published.",
     question: "Can the repetitive work shrink without losing the sources?",
     image: "/assets/essy-notes.jpg", color: "#F6E6C8",
-    disciplines: ["Desk research", "Python & data", "Automation"],
+    disciplines: ["Desk Research", "Python & Data", "Automation"],
     format: "Research automation concept", output: "A source register, proposed Python workflow and reviewable weekly brief",
     stages: [
       { id: "problem", label: "Problem", title: "The weekly brief starts with copying the same fields.", paragraphs: ["Signal Desk is a concept for preparing a recurring company or market brief. Collecting links, recording dates and sorting notes takes time before anyone gets to assess what the material says.", "The brief asks which repeated steps a small script can handle, while keeping interpretation and publication with the researcher."] },

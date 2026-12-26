@@ -380,3 +380,78 @@
   .mr-header h1 { font-size:clamp(37px,8.4vw,52px); }
   .visual-healthcare { min-height:300px; padding:24px; }
 }
+
+/* Supplemental, source-linked data illustrations for the long-form report. */
+.mr-evidence-figure {
+  margin:30px 0;
+  padding:clamp(18px,3.2vw,30px);
+  border:1px solid #dce5db;
+  border-radius:18px;
+  background:#f5f8f3;
+  min-width:0;
+  color:#35463a;
+  break-inside:avoid;
+}
+.mr-body .mr-evidence-figure h3 { font-size:clamp(19px,2.2vw,24px); color:#253b2d; line-height:1.25; letter-spacing:-.025em; margin:0 0 20px; text-wrap:balance; }
+.mr-evidence-figure figcaption { margin-top:21px; padding-top:13px; border-top:1px solid #dae4d8; font-size:11px; line-height:1.6; color:#586c5e; }
+.mr-evidence-figure .mr-visual-sources { display:inline-flex; gap:4px; margin-left:4px; white-space:nowrap; }
+.mr-evidence-figure .mr-visual-sources a { color:#3a6750; font-weight:600; text-decoration:underline; }
+.mr-payment-head { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+.mr-payment-head > strong,.mr-visual-big { font-family:var(--font-syne),sans-serif; font-size:clamp(42px,6vw,65px); letter-spacing:-.055em; font-weight:500!important; line-height:1; color:#294c3a!important; }
+.mr-payment-head > strong span,.mr-visual-big span { font-size:.46em; letter-spacing:-.03em; }
+.mr-payment-head > span { font-size:13px; line-height:1.55; color:#4f6254; }
+.mr-payment-track,.mr-workforce-track,.mr-margin-track { display:flex; height:30px; border-radius:7px; overflow:hidden; margin:21px 0 14px; background:#e1e8dd; }
+.mr-payment-track > span:first-child,.mr-workforce-track > span:first-child { background:#416e51; }
+.mr-payment-track > span:last-child { background:#d4ded1; }
+.mr-payment-legend { display:flex; flex-wrap:wrap; gap:9px 22px; font-size:11px; line-height:1.5; }
+.mr-payment-legend > span,.mr-unicorn-legend > span { display:inline-flex; gap:7px; align-items:center; }
+.mr-payment-legend i,.mr-unicorn-legend i,.mr-margin-legend i { display:inline-block; width:10px; height:10px; border-radius:2px; flex:none; background:#416e51; }
+.mr-payment-legend > span:last-child i { background:#d4ded1; }
+.mr-funding-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:24px; align-items:start; }
+.mr-funding-grid > div { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.mr-funding-grid > div + div { border-left:1px solid #d7e1d4; padding-left:24px; }
+.mr-funding-grid > div > span { color:#4b6051; font-size:13px; line-height:1.5; }
+.mr-unicorn-grid { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:5px; max-width:240px; }
+.mr-unicorn-grid i { display:block; aspect-ratio:1; border-radius:4px; background:#d6e0d2; }
+.mr-unicorn-grid .mr-unicorn-fintech { background:#416e51; }
+.mr-unicorn-legend { display:flex; flex-wrap:wrap; gap:6px 12px; font-size:10px; line-height:1.4; }
+.mr-unicorn-legend > span:last-child i { background:#d6e0d2; }
+.mr-funding-amount { font-size:12px; line-height:1.5; background:#e7eee3; border-radius:7px; padding:10px 12px; width:fit-content; }
+.mr-workforce-head,.mr-margin-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:15px; }
+.mr-workforce-head > div,.mr-margin-head > div { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.mr-workforce-head span,.mr-margin-head span { font-size:12px; color:#526457; line-height:1.5; }
+.mr-workforce-head strong,.mr-margin-head strong { font-family:var(--font-syne),sans-serif; font-weight:500; color:#294c3a; font-size:clamp(27px,4.3vw,40px); line-height:1.1; letter-spacing:-.035em; }
+.mr-workforce-track > span:last-child { background:repeating-linear-gradient(135deg,#d8e3d2,#d8e3d2 5px,#b3c6af 5px,#b3c6af 8px); }
+.mr-workforce-legend > span:last-child i { background:#b3c6af; }
+.mr-igr-bars { display:grid; gap:12px; }
+.mr-igr-row { display:grid; grid-template-columns:minmax(68px,95px) minmax(0,1fr) minmax(85px,auto); gap:10px; align-items:center; font-size:12px; font-variant-numeric:tabular-nums; line-height:1.5; }
+.mr-igr-row > strong { font-size:12px; font-weight:600; white-space:nowrap; text-align:right; }
+.mr-igr-track { background:#e1e9de; border-radius:4px; overflow:hidden; height:18px; }
+.mr-igr-track > i { display:block; height:100%; background:#72937a; border-radius:4px; }
+.mr-igr-row:first-child .mr-igr-track > i { background:#416e51; }
+.mr-body .mr-journey-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; list-style:none; padding:0; margin:0; }
+.mr-body .mr-journey-grid > li { background:#fff; border:1px solid #e0e5dd; border-radius:10px; padding:12px 10px; margin:0; display:flex; gap:8px; align-items:start; min-width:0; }
+.mr-journey-number { display:grid; place-items:center; background:#dfeadb; color:#2c5138; width:22px; height:22px; flex:none; font-size:11px; border-radius:50%; font-weight:600; }
+.mr-journey-grid > li > div { display:grid; gap:4px; min-width:0; }
+.mr-journey-grid strong { font-size:12px; line-height:1.4; }
+.mr-journey-grid > li > div > span { font-size:11px; color:#5d6e61; line-height:1.45; }
+.mr-margin-track { gap:2px; }
+.mr-margin-legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 20px; margin:0; }
+.mr-margin-legend > div { display:flex; justify-content:space-between; gap:6px; align-items:center; font-size:12px; line-height:1.5; font-variant-numeric:tabular-nums; }
+.mr-margin-legend > div:last-child { font-weight:600; color:#294c3a; }
+.mr-margin-legend dt { display:flex; gap:7px; align-items:center; }
+.mr-margin-legend dd { white-space:nowrap; }
+@media(max-width:560px) {
+  .mr-evidence-figure { margin:24px 0; padding:18px 16px; border-radius:14px; }
+  .mr-body .mr-evidence-figure h3 { margin-bottom:16px; }
+  .mr-payment-head { align-items:baseline; gap:8px 12px; }
+  .mr-payment-head > span { font-size:12px; }
+  .mr-funding-grid { grid-template-columns:1fr; gap:18px; }
+  .mr-funding-grid > div + div { border-left:0; border-top:1px solid #d7e1d4; padding:17px 0 0; }
+  .mr-igr-row { grid-template-columns:minmax(60px,auto) minmax(0,1fr) 78px; gap:7px; font-size:11px; }
+  .mr-igr-row > strong { font-size:11px; }
+  .mr-igr-track { height:15px; }
+  .mr-body .mr-journey-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .mr-body .mr-journey-grid > li { display:grid; gap:7px; padding:10px; }
+  .mr-margin-legend { grid-template-columns:1fr; }
+}

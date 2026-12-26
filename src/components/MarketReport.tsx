@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/TouchBand";
 import { SectionContents, type ContentsEntry } from "@/components/SectionContents";
+import { MarketReportVisual, type ReportVisualKey } from "@/components/MarketReportVisuals";
 import { healthcareResearch } from "@/content/healthcare-research";
 import report from "@/content/nigeria-healthcare-report.json";
 
@@ -101,6 +102,21 @@ function ReportBlock({ block }: { block: Block }) {
     }
   }
 }
+// Insert optional figures after their supporting passages, without moving or
+// editing the original report's blocks.
+function visualAfter(sectionId: string, block: Block): ReportVisualKey | undefined {
+  if (block.kind === "paragraph") {
+    if (sectionId === "section-1" && block.text.startsWith("<b>Most care is paid for at the counter.</b>")) return "payment";
+    if (sectionId === "section-2" && block.text.startsWith("<b>The numbers behind the complaint.</b>")) return "funding";
+    if (sectionId === "section-6" && block.text.startsWith("<b>People.</b>")) return "workforce";
+  }
+  if (block.kind === "table") {
+    if (sectionId === "section-10" && block.cells[0][0] === "State or territory") return "igr";
+    if (sectionId === "section-a" && block.cells[0][0] === "Handoff") return "journey";
+    if (sectionId === "section-e" && block.cells[0][0] === "Each month" && block.cells[0][1] === "Illustrative amount") return "margin";
+  }
+}
+
 export function MarketReport() {
   return <div id="top" className="site-base research-page market-report" tabIndex={-1}>
     <div className="inner-nav"><Nav /></div>
@@ -117,7 +133,7 @@ export function MarketReport() {
         <article className="research-article mr-body">
           {sections.map((section, i) => <section key={section.id} id={section.id} className={i === 0 ? "mr-introduction" : ""} aria-label={section.title}>
             {i !== 0 && <h2>{section.title}</h2>}
-            {section.blocks.map((block, j) => <Fragment key={j}><ReportBlock block={block} /></Fragment>)}
+            {section.blocks.map((block, j) => { const visual = visualAfter(section.id, block); return <Fragment key={j}><ReportBlock block={block} />{visual && <MarketReportVisual visual={visual} />}</Fragment>; })}
           </section>)}
           <aside className="mr-related"><span>Applied research</span><h2>What happens when you apply this to a healthcare business?</h2><p>Klaria&apos;s market-entry strategy takes these findings into the service design, financial model and entry decision.</p><Link href="/builds/klaria" className="hero-secondary">Read the Klaria case study <ArrowUpRight size={15} aria-hidden="true" /></Link></aside>
           <nav className="research-next" aria-label="More research"><Link href="/research-vault">Back to Research Vault</Link><Link href="/research-vault/nigeria-internet-use"><span>Read next</span><strong>An internet user is not a ready customer.</strong></Link></nav>
