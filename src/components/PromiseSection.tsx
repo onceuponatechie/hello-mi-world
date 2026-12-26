@@ -7,7 +7,7 @@ import Link from "next/link";
 import type { Build } from "@/content/builds";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-type FeaturedBuild = Pick<Build, "slug" | "name" | "format" | "summary" | "image">;
+type FeaturedBuild = Pick<Build, "slug" | "name" | "disciplines" | "summary" | "image">;
 
 export function PromiseSection({ projects }: { projects: FeaturedBuild[] }) {
   const stackRef = useRef<HTMLDivElement>(null);
@@ -54,7 +54,7 @@ type ProjectProps = FeaturedBuild & { index: number; total: number; progress: Mo
 function ProjectCard({
   name,
   slug,
-  format,
+  disciplines,
   summary,
   image,
   index,
@@ -92,8 +92,8 @@ function ProjectCard({
           {/* text */}
           <Reveal dir="left" className="project-copy">
             <h3>{name}</h3>
+            <ul className="project-category-pills" aria-label="Build categories">{disciplines.map(discipline => <li key={discipline}>{discipline}</li>)}</ul>
             <p className="project-description">{summary}</p>
-            <p className="project-meta">{slug === "klaria" ? format : `Concept study · ${format.replace(/ concept$/, "")}`}</p>
             <div className="project-links">
               <Link href={`/builds/${slug}`} className="hero-primary">
                 See the build

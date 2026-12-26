@@ -68,7 +68,7 @@ export function KlariaDeckViewer({ full = false }: { full?: boolean }) {
       <div className="kd-buttons">
         <button type="button" className="kd-icon-button" aria-label="Previous slide" title="Previous slide" disabled={index === 0} onClick={() => move(-1)}><ArrowLeft size={20} aria-hidden="true" /></button>
         <button type="button" className="kd-icon-button" aria-label="Next slide" title="Next slide" disabled={index === count - 1} onClick={() => move(1)}><ArrowRight size={20} aria-hidden="true" /></button>
-        <a className="kd-icon-button" aria-label="Open current slide at full size in a new tab" title="Open full-size slide" href={klariaSlideSrc(index)} target="_blank" rel="noreferrer"><Maximize2 size={16} aria-hidden="true" /></a>
+        {full && <a className="kd-icon-button" aria-label="Open current slide at full size in a new tab" title="Open full-size slide" href={klariaSlideSrc(index)} target="_blank" rel="noreferrer"><Maximize2 size={16} aria-hidden="true" /></a>}
       </div>
     </div>
     <div className="kd-thumbnails" ref={rail} data-lenis-prevent aria-label="Choose a slide">
